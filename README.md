@@ -1,258 +1,335 @@
 <p align="center">
-  <a href="https://sellbird.ai">
+  <a href="https://github.com/flohenri74-dev/sellbird-mistral">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/sellbird-wordmark-white.svg">
-      <img src="docs/brand/sellbird-wordmark.svg" alt="Sellbird" width="300">
+      <img src="docs/brand/sellbird-wordmark.svg" alt="Sellbird Mistral Edition" width="300">
     </picture>
   </a>
 </p>
 
-<p align="center"><strong>The open-source outreach platform that lives inside your agent, on your Claude or ChatGPT plan.</strong></p>
+<h1 align="center">Sellbird Mistral Edition</h1>
 
 <p align="center">
-Sellbird finds companies that need what you sell, finds the person who decides, checks their email address, writes each one a personal cold email, sends it and handles the replies.
-It runs on your own machine, and by default nothing goes out until you approve it.
+  <strong>Your AI-powered sales workspace. Prospect smarter. Write personally. Stay in control.</strong>
 </p>
 
 <p align="center">
-  <a href="https://x.com/sellbirdagent"><img alt="Follow @sellbirdagent on X" src="https://img.shields.io/badge/follow-%40sellbirdagent-000000?logo=x&logoColor=white"></a>
-  <a href="https://github.com/ethanplusai/sellbird/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ethanplusai/sellbird?style=flat&logo=github&label=stars&color=244b62&cacheSeconds=3600"></a>
-  <a href="https://github.com/ethanplusai/sellbird/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/ethanplusai/sellbird/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-244b62"></a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-244b62?logo=python&logoColor=white">
-  <a href="https://sellbird.ai/harvey/"><img alt="Formerly Harvey" src="https://img.shields.io/badge/formerly-Harvey-8aa0ad"></a>
+  An open-source sales prospecting and outreach platform powered by Mistral AI by default.
+  Discover companies, identify decision-makers, research buying signals, prepare tailored outreach
+  and manage replies — from a local dashboard you control.
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/303676?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-303676" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/303676?v=2" alt="ethanplusai%2Fsellbird | Trendshift" width="250" height="55"/></a>
+  <a href="https://github.com/flohenri74-dev/sellbird-mistral/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/flohenri74-dev/sellbird-mistral?style=flat&logo=github&label=stars&color=6d5dfc"></a>
+  <a href="https://github.com/flohenri74-dev/sellbird-mistral/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/flohenri74-dev/sellbird-mistral/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-6d5dfc"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Default AI: Mistral" src="https://img.shields.io/badge/AI-Mistral%20default-ff7000">
 </p>
 
-> **[Harvey is now Sellbird.](https://sellbird.ai/harvey/)** Same project, same history, new name. Already running Harvey? Your setup carries over: see [Upgrading from Harvey](#upgrading-from-harvey).
+<p align="center">
+  <a href="https://console.mistral.ai/">Mistral AI Studio</a> ·
+  <a href="https://github.com/flohenri74-dev/sellbird-mistral/issues">Report a bug</a> ·
+  <a href="docs/">Documentation</a>
+</p>
 
-**New releases, features and the roadmap go out first on X: [follow @sellbirdagent](https://x.com/sellbirdagent).**
+> **This repository is the Mistral-focused edition of Sellbird.** Mistral is the default AI provider (`mistral-large-latest`). The project also retains optional Claude and Codex provider integrations. See [AI provider, API access and costs](#ai-provider-api-access-and-costs) before getting started.
 
-Coming soon: a hosted version of Sellbird, at sellbird.ai.
+---
 
-## Inside your agent
+## ✨ At a glance
 
-New in 0.5: Sellbird lives where you already work, in Claude Code, Claude desktop and Codex. Run `sellbird connect` once (or press **Connect** in the dashboard), then ask your agent **"What needs me?"** or **"What did you do overnight?"**. It answers with a card in the chat: what Sellbird did, what waits for your OK, how each campaign is doing. One click opens the full app beside the chat, already signed in.
+| Capability | What Sellbird helps you do |
+|---|---|
+| **Discover** | Find businesses that match your ideal customer profile. |
+| **Research** | Read company websites and collect useful buying signals. |
+| **Identify** | Find relevant owners, managers and decision-makers. |
+| **Qualify** | Check email addresses and distinguish deliverable, risky, guessed and invalid results. |
+| **Personalize** | Use the configured AI provider to prepare tailored email sequences and replies. |
+| **Review** | Manage drafts, campaigns, leads and conversations in the dashboard. |
+| **Stay in control** | Review outbound messages before sending; pause sending whenever needed. |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/in-claude-dark.png">
-  <img alt="Claude desktop: you ask &quot;What needs me today?&quot;, Claude answers with Sellbird's Today card (people found, emails sent, conversations, what waits for you), and Sellbird's Outbound page is open in the side panel with a draft and the reason that person was picked" src="docs/screenshots/in-claude-light.png">
-</picture>
+Sellbird can run the prospecting pipeline end to end, or you can stop after any stage and export the results.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/in-codex-dark.png">
-  <img alt="Codex: you ask how the Lakewood campaign is doing, Codex answers with Sellbird's campaign card (sent, replied, meetings, one email waiting for you), and Sellbird's Today page is open in the side panel" src="docs/screenshots/in-codex-light.png">
-</picture>
+## 🧠 Inside your AI workflow
 
-Your agent can read everything, draft, plan and explain. Approving, sending, buying and resuming are always your clicks, in the app. Your agent gets its own key with limited reach, never your dashboard token, and Set up, Your agent logs every call it makes and has a switch that cuts it off. More: [Sellbird inside your agent app](docs/agent-app.md).
+Sellbird uses a provider layer called the **Brain**. In this edition, it is configured to use the Mistral API by default. The Brain powers tasks that benefit from language understanding, such as writing personalized outreach, analyzing context and preparing responses.
 
-## The app
+The rest of the workflow is deliberately handled by ordinary application code wherever possible: discovery, data storage, scheduling, usage tracking, validation and outbound safety checks do not need an LLM call for every step.
 
-Today, Outbound, Calendar and Numbers each open with one sentence on where things stand. A dock at the bottom holds six places: **Today** (what your agent did and what only you can decide), **Outbound** (drafts waiting for you, replies, campaigns, finding businesses, signals, social), **Inbound** (leads from your site's forms, texts, mentions), **People** (and companies), **Calendar** (week and month, with meetings and scheduled sends) and **Numbers** (charts over time and a found-to-meeting funnel), plus **Set up**. It fits a phone and the narrow side panel of an agent app the same way.
+You can change the provider in `sellbird.yaml`:
+
+```yaml
+brain:
+  provider: "mistral"
+  model: "mistral-large-latest"
+```
+
+Supported provider values in this codebase are `mistral`, `claude` and `codex`. Mistral is the default for this edition.
+
+## 🖥️ The app
+
+Sellbird includes a local web dashboard with the main areas of the sales workflow:
+
+- **Today** — a quick view of activity and items waiting for your attention.
+- **Outbound** — drafts, campaigns, prospects and sending review.
+- **Inbound** — leads and incoming conversations.
+- **People** — contacts and company records.
+- **Calendar** — scheduled activity and meetings.
+- **Numbers** — usage, activity and pipeline metrics.
+- **Set up** — provider, mailbox and integration configuration.
+
+The dashboard is served locally by Sellbird. By default, it is available at `http://127.0.0.1:5555`; the CLI prints a private sign-in link when it starts.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/today-dark.png">
-  <img alt="The Today page: Claude found 3 people in the last day and 4 emails wait for your OK, four headline figures with trends, the last setup step, and what needs you" src="docs/screenshots/today-light.png">
+  <img alt="Sellbird dashboard Today view" src="docs/screenshots/today-light.png">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/outbound-dark.png">
-  <img alt="The Outbound page: Claude wrote 4 emails that wait for you, and each draft opens with why that person was picked, then the email, then Approve, which only you can press" src="docs/screenshots/outbound-light.png">
+  <img alt="Sellbird dashboard Outbound view with drafts awaiting review" src="docs/screenshots/outbound-light.png">
 </picture>
 
-<sub>The demo data is invented: "Bookwell" selling online booking to roofers, dental practices and HVAC shops, on `.example` and `.test` domains.</sub>
+<sub>Illustrations and demo records in screenshots are examples, not real prospect data.</sub>
 
-## What it does
+## ⚙️ What it does
 
-Sellbird is a pipeline you can run end to end, or stop at any step.
+Sellbird is designed as a pipeline you can run end to end, or stop at any step.
 
-| | What happens | More |
+| Stage | What happens | Guide |
 |---|---|---|
-| **Find companies** | Searches for businesses that match your customer: free on OpenStreetMap, or on a paid source you pick. Every paid search shows its cost before it runs. | [Discovery](docs/signals-and-pipeline.md#1-discover--who-exists) |
-| **Learn why they'd buy** | Reads each company's own website for the buying signals you confirmed, like no online booking, ads running or a role they're hiring for. No model calls, no cost. | [Signals](docs/signals-and-pipeline.md) |
-| **Find who decides** | Finds the owner or manager named on the company's own pages, two people per company at most. | [Enrich](docs/signals-and-pipeline.md#3-enrich--who-decides) |
-| **Check the address** | Learns the company's email pattern and verifies one address. Every address is marked verified, risky, guess or invalid, and only deliverable ones are ever sent to. | [Verify](docs/signals-and-pipeline.md#4-verify--can-you-reach-them) |
-| **Write and send** | Writes a short sequence for each person from what it found, then sends from your Gmail, Microsoft 365 or SMTP mailbox inside your daily limit and their office hours. | [Sending](docs/approval-and-sending.md) |
-| **Handle replies** | Reads every reply, drafts an answer, sets auto-replies aside, honours opt-outs at once, and hands you anything it shouldn't answer alone. | [Dashboard](docs/dashboard.md) |
+| **Find companies** | Discover businesses matching your customer profile. The default OpenStreetMap source can be used without a paid prospecting account. | [Signals and pipeline](docs/signals-and-pipeline.md#1-discover--who-exists) |
+| **Understand buying signals** | Inspect public company information and identify signals relevant to your offer. | [Signals](docs/signals-and-pipeline.md) |
+| **Find decision-makers** | Look for relevant people and roles using available company information and configured sources. | [Prospecting pipeline](docs/signals-and-pipeline.md) |
+| **Verify email addresses** | Check addresses and label their status. Guessed or invalid addresses are not treated as verified deliverable contacts. | [Deliverability](docs/deliverability.md) |
+| **Write outreach** | Prepare personalized messages and follow-ups using the configured AI provider. | [Approval and sending](docs/approval-and-sending.md) |
+| **Send messages** | Connect a supported mailbox and send within configured limits and safeguards. | [Mailbox setup](docs/configuration.md) |
+| **Handle replies** | Organize incoming replies, prepare suggested answers and respect opt-outs. | [Dashboard](docs/dashboard.md) |
 
-Only want the list? Stop after verifying and run `sellbird export` for a sequencer-ready CSV of everything it found.
+Want to review the data elsewhere? You can export prospecting results to CSV with `sellbird export`.
 
-```
-$ sellbird run
+## 💳 AI provider, API access and costs
 
-============================================================
-Sellbird is online.
-============================================================
-Checking pipeline state...
-Decision: write_campaign (3 new prospects with no drafts)
-  handler   → Elena Park, Harbor Dental Studio     interested, answer drafted
-  handler   → Priya Nair, Highline Roofing         objection, answer drafted
-  writer    → 2-email sequence: Phoenix HVAC hiring a dispatcher
-  outbox    → 5 emails waiting for your approval
-Cycle complete. Sleeping for 15 minutes.
-```
+**Mistral is the default provider, but Sellbird calls the Mistral API.** A free Mistral Le Chat account does not automatically include free API usage.
 
-## No model API bill
+To use the default configuration:
 
-Sellbird thinks through the Claude Code CLI on your Claude Pro or Max plan, or through Codex on a ChatGPT plan. There's no API key and no per-token billing, and Sellbird throttles itself to leave room for your own work.
+1. Create or sign in to your account at [Mistral AI Studio](https://console.mistral.ai/).
+2. Open the [API keys page](https://console.mistral.ai/api-keys/).
+3. Create an API key if API access and billing are available for your account.
+4. Add the key to your local `.env` file as `MISTRAL_API_KEY`.
 
-| | |
+API availability, trial credits, pricing and usage limits are controlled by Mistral and may change. Check the current details in your Mistral console before running workloads. **Do not assume that a free Le Chat plan provides free API calls.**
+
+Sellbird also retains optional `claude` and `codex` providers. Those use their respective local CLI/subscription integrations rather than the Mistral API. They have their own installation requirements and provider limits.
+
+Other potential costs are separate from AI usage:
+
+| Component | Cost notes |
 |---|---|
-| Claude Pro or Max, or a ChatGPT plan with Codex | the subscription you already have |
-| Finding businesses | **$0** on the default source, or about $0.37 per 1,000 on the cheapest paid one |
-| Reading their websites | **$0**: three HTTP requests each, no model call |
-| Writing and sending | your subscription and a mailbox (about $7 a month for Google Workspace) |
-| Prospecting tools | **None.** No Apollo, ZoomInfo, Clearbit or Clay. |
+| Mistral API | Billed according to your Mistral API account, model and usage; check current pricing in Mistral AI Studio. |
+| OpenStreetMap discovery | The default discovery source is free to use, subject to the source's usage policies and availability. |
+| Optional data providers | Some enrichment and discovery integrations are paid; review their pricing before enabling them. |
+| Email mailbox | Your Gmail, Microsoft 365 or SMTP provider may charge for the mailbox. |
+| Verification and warmup | Third-party services may have free tiers or paid plans. |
 
-How the loop, the budget and the isolation work: [How Sellbird works](docs/how-it-works.md).
+Sellbird records provider usage where supported. Use `sellbird usage` to inspect recorded usage. This is not a substitute for checking your provider's billing dashboard.
 
-## Quick start
+## 🚀 Quick start
 
-You need:
+### Requirements
 
-- **Python 3.11 or newer.** macOS ships 3.9, so run `brew install python@3.13` first if `python3 --version` says so.
-- **Claude Pro or Max** with the CLI signed in (`claude login`), or a **ChatGPT plan with the Codex CLI** ([Codex setup](docs/codex.md)).
-- **A mailbox to send from**, ideally Google Workspace on a separate sending domain. [Microsoft 365](docs/microsoft365.md) and SMTP work too.
-- **Warmup on that mailbox.** We recommend [TrulyInbox](https://trulyinbox.com/?via=sellbird): it warms a new mailbox before cold email and keeps it out of spam after, and Sellbird reads its inbox rate to tell you when you're ready.
-- **An address checker.** Without one, found addresses are guesses and are never sent. We recommend [Reoon](https://www.reoon.com/email-verifier/) for its free tier (600 checks a month), and [ZeroBounce](https://www.zerobounce.net/members/signup) as well if you write to Microsoft 365 or Google Workspace domains.
+- **Python 3.11 or newer**
+- **A Mistral API key** for the default provider. Create one in [Mistral AI Studio](https://console.mistral.ai/api-keys/).
+- **A mailbox** if you intend to send or receive email. You can install and explore the application before connecting one.
+- **An email verification service** if you want to verify addresses. Without a verifier, addresses may remain guesses and are not eligible for sending under the default safeguards.
 
-Finding businesses and people is free: businesses come from OpenStreetMap, people from each company's own site. When that runs thin, we recommend [DataForSEO](https://app.dataforseo.com/register) for more businesses (about $0.37 per 1,000, $1 free to try) and [Hunter](https://hunter.io/users/sign_up) for the right person at each (25 searches a month free). `sellbird recommended` lists the one service we recommend for each job, and why.
-
-### Let Claude set it up
+### 1. Get the project
 
 ```bash
-git clone https://github.com/ethanplusai/sellbird.git
-cd sellbird
-claude
+git clone https://github.com/flohenri74-dev/sellbird-mistral.git
+cd sellbird-mistral
 ```
 
-Then say **"set up Sellbird for me"**. The repo's `CLAUDE.md` turns Claude Code into the setup guide: it checks where you are, installs what's missing, asks what it needs and trains Sellbird on your product.
-
-### Or do it yourself
+### 2. Create a virtual environment and install
 
 ```bash
-# 1. Install. Use python3.13, not python3: on macOS bare python3 is 3.9.
-python3.13 -m venv .venv && source .venv/bin/activate && pip install -e .
+python3 -m venv .venv
 
-# 2. Add credentials. Every variable is documented inline.
-cp .env.example .env && $EDITOR .env
+# macOS / Linux
+source .venv/bin/activate
 
-# 3. Learn your product from your website (writes sellbird.local.yaml).
-sellbird train https://your-company.com
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
 
-# 4. Confirm what makes a good prospect.
-sellbird signals --confirm free
+python -m pip install --upgrade pip
+pip install -e .
+```
 
-# 5. Find businesses. The default source is free and needs no account.
+### 3. Configure your environment
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and add your Mistral API key:
+
+```dotenv
+MISTRAL_API_KEY=your_mistral_api_key
+```
+
+Keep `.env` private. Never commit API keys, mailbox passwords, tokens or real prospect data to Git.
+
+### 4. Run the setup wizard
+
+```bash
+sellbird setup
+```
+
+Follow the prompts to configure the AI provider, product profile and available integrations. Mistral is the default provider in this edition. The setup wizard checks the configured Mistral API key by making a test request.
+
+### 5. Configure your product and ideal customer
+
+Edit `sellbird.yaml` or use the setup flow. At minimum, describe:
+
+- Your company and sender identity.
+- The product or service you sell.
+- Your ideal customer profile (industries, company size, roles and geography).
+- Your offer and the action you want prospects to take.
+
+Keep personal settings and secrets in local files such as `.env` and `sellbird.local.yaml`, not in tracked project files.
+
+### 6. Open the dashboard
+
+```bash
+sellbird dashboard
+```
+
+Then follow the private local URL printed by the command. The dashboard normally listens on `127.0.0.1:5555`.
+
+### 7. Start with a cautious discovery run
+
+```bash
 sellbird discover
-
-# 6. Open the dashboard and start the loop.
-sellbird dashboard          # prints a private link to http://127.0.0.1:5555
-sellbird run
 ```
 
-On Linux you can also [run it with Docker](docs/docker.md).
+Review the results before moving on to writing or sending. Explore the CLI help for other commands:
 
-### Connect your agent
+```bash
+sellbird --help
+```
+
+On Linux, Docker is also supported: [Docker guide](docs/docker.md).
+
+## 🔌 Connect your agent (optional)
+
+Sellbird includes an MCP server so supported coding agents can access selected Sellbird information and actions.
 
 ```bash
 sellbird connect
 ```
 
-It finds Claude Code, Claude desktop and Codex on your machine, shows the line it will add to each, and adds them all on one yes. Then ask your agent "Open Sellbird" or "What needs me?":
+The command detects supported local agent configurations, shows the changes and asks for confirmation before writing them. The available integrations documented in this repository include Claude Code, Claude desktop and Codex.
 
-- **Claude Code** and **Codex** (the CLI and the app): start a new session.
-- **Claude desktop**: quit it completely and open it again. It can open the dashboard in its side panel and show cards in the chat.
+Your connected agent can access an allowlisted set of Sellbird data and actions. It does **not** receive your dashboard token and cannot approve or send outbound email, resume sending, change secrets or bypass the application's approval controls.
 
-Or click **Connect** in the dashboard, under Set up, Your agent: one row per agent, with Connect, Reconnect (when Sellbird has moved) or Remove. It works on macOS and Windows, including the Microsoft Store build of Claude desktop.
+See [Sellbird inside your agent app](docs/agent-app.md) and [MCP setup](docs/configuration.md).
 
-`sellbird connect claude-desktop` (or `claude`, `codex`) does just one. `sellbird connect --remove` takes Sellbird out again. Nothing goes into those configs but the command and Sellbird's folder: no key, no token.
+## 🛡️ Nothing sends without your approval by default
 
-ChatGPT and claude.ai in a browser connect from their own servers, so they can't reach Sellbird on your machine. On a ChatGPT plan, use Codex.
+Outbound email is held for review by default. You decide what gets approved and sent.
 
-## Nothing sends without you
+Sellbird includes safeguards such as:
 
-Every outgoing email waits in the Outbox for your approval until you turn on autopilot yourself. Before anything leaves, a pre-send check with no model involved rejects unfilled merge tags, banned phrases, overlong emails, extra links and undeliverable addresses. Autopilot still holds back any email that links to a domain that isn't yours or quotes Sellbird's own instructions. `sellbird sending pause` stops everything at once.
+- A review queue for outgoing messages.
+- Configurable daily sending limits and quiet hours.
+- Pre-send checks for message content and recipient status.
+- Opt-out handling and do-not-contact rules.
+- A pause command to stop sending.
 
-Details: [Approval and sending](docs/approval-and-sending.md) and [Legal and deliverability](docs/deliverability.md).
+Do not enable unattended sending until you understand the configuration, have tested with addresses you control and have checked the legal requirements that apply to your recipients and business.
 
-## Upgrading to 0.5
+Read [Approval and sending](docs/approval-and-sending.md) and [Legal and deliverability](docs/deliverability.md) before connecting a live mailbox.
 
-```bash
-git pull
-pip install -e .
-sellbird connect        # once: adds Sellbird to Claude Code, Claude desktop and Codex
-sellbird dashboard
-```
+## 🧪 Testing and development
 
-Your config, data and dashboard sign-in carry over, and nothing needs editing. If you added Sellbird to an agent by hand before, `sellbird connect` shows the change and replaces that entry on your yes, keeping a copy of each settings file. The [changelog](CHANGELOG.md) has the full list, under "Upgrading from 0.3 and 0.4".
-
-## Upgrading from Harvey
-
-Harvey was renamed Sellbird in 0.4.0. Your configuration, data and dashboard sign-in carry over:
+Install the development dependencies:
 
 ```bash
-git pull
-pip install -e .        # once, to get the new `sellbird` command
-sellbird dashboard
+pip install -e ".[dev]"
 ```
 
-- On first run Sellbird renames `harvey.local.yaml` to `sellbird.local.yaml` and `data/harvey.db` (and its log) to `data/sellbird.*`. It never overwrites a file that already exists under the new name, and waits if a Harvey process is still running from the folder. Stop that first.
-- `HARVEY_*` environment variables still work when the `SELLBIRD_*` one isn't set; rename them when convenient.
-- The `harvey` command and `python -m harvey` still work for now and say they moved. They will be removed in a later release.
-- If you edited the tracked `harvey.yaml` directly, `git pull` stops with "your local changes would be overwritten". Run `git stash`, `git pull`, then `git stash pop`. Git carries your edits into `sellbird.yaml`. If it reports a conflict there, keep your lines, delete the conflict markers, and run `git stash drop`. Better still, put your settings in `sellbird.local.yaml`, which git never touches.
-- Docker: the service is now `sellbird`. Run `docker compose down`, `git pull`, `docker compose build`, then `docker compose up -d`. `HARVEY_UID`/`HARVEY_GID` are still read.
+Run the test suite:
 
-Links to `github.com/ethanplusai/harvey` keep working: GitHub redirects them here.
+```bash
+pytest
+```
 
-## Where your files live
+The repository includes automated tests under `tests/`. Passing tests do not guarantee that every external integration, provider account, API key, mailbox or live sending workflow is configured correctly. Test external services separately and use controlled test accounts.
 
-Your config, knowledge and data live in one home folder. Which one, first match wins:
+## 🗂️ Where your files live
 
-1. `SELLBIRD_HOME`, if you set it (the Docker image sets it to `/app`).
-2. A checkout: the checkout folder itself, as before.
-3. Otherwise, for an installed package (`pip` or `pipx`), your user data folder:
+Sellbird keeps configuration, knowledge and runtime data in its home folder. The location is selected in this order:
 
-| | Home folder |
+1. `SELLBIRD_HOME`, if set (the Docker image uses `/app`).
+2. The project checkout folder when running from a checkout.
+3. The platform's user data folder for an installed package.
+
+| Platform | Default user data folder |
 |---|---|
 | macOS | `~/Library/Application Support/sellbird` |
 | Windows | `%APPDATA%\sellbird` |
 | Linux | `~/.local/share/sellbird` (or `$XDG_DATA_HOME/sellbird`) |
 
-Inside it are `sellbird.yaml` (and `sellbird.local.yaml` once you train), `.env`,
-`prompts/` and `skills/`, all yours to edit. An installed package copies the defaults in on
-first run and never overwrites them, so your edits survive upgrades. `data/` holds the
-database, the logs and the dashboard token.
+The home folder can contain configuration, prompts, skills, the SQLite database, logs and dashboard/agent tokens. Treat it as private application data.
 
-## Documentation
+## 📚 Documentation
 
 | Guide | What's in it |
 |---|---|
-| [How Sellbird works](docs/how-it-works.md) | The heartbeat loop, the subscription budget, project structure and the ideas behind it |
-| [Signals and the prospecting pipeline](docs/signals-and-pipeline.md) | The 29 signals, cohorts, and the discover, profile, enrich and verify stages |
-| [Skills and sub-agents](docs/skills-and-agents.md) | The editable sales playbooks and which agent uses which |
-| [Approval and sending](docs/approval-and-sending.md) | The Outbox, autopilot, office hours and email signatures |
-| [The dashboard and the data](docs/dashboard.md) | Every screen, how sign-in works, and how the data is stored |
-| [Configuration and commands](docs/configuration.md) | `.env`, `sellbird.yaml` and every command |
-| [Extensions](docs/extensions.md) | Adding routes, heartbeat steps and commands from a separate package |
-| [Using a ChatGPT plan (Codex)](docs/codex.md) | Running on Codex instead of Claude |
-| [Sellbird inside your agent app](docs/agent-app.md) | Connecting your agent, cards in the chat, and the dashboard in its side panel |
-| [Inbound leads](docs/inbound-leads.md) · [Texting](docs/texting.md) · [Mentions](docs/mentions.md) · [Social](docs/social.md) · [Events](docs/events.md) | Leads from your forms, consent-first texts, brand mentions, social playbooks and webhooks |
-| [Legal and deliverability](docs/deliverability.md) | The rules you're sending under, and warmup |
+| [How Sellbird works](docs/how-it-works.md) | The heartbeat loop, provider architecture, project structure and design principles |
+| [Signals and the prospecting pipeline](docs/signals-and-pipeline.md) | Discovery, profiling, enrichment, verification and buying signals |
+| [Skills and sub-agents](docs/skills-and-agents.md) | Editable sales playbooks and agent responsibilities |
+| [Approval and sending](docs/approval-and-sending.md) | The Outbox, approval controls, sending windows and signatures |
+| [The dashboard and the data](docs/dashboard.md) | Dashboard screens, sign-in and data storage |
+| [Configuration and commands](docs/configuration.md) | `.env`, `sellbird.yaml`, settings and CLI commands |
+| [Extensions](docs/extensions.md) | Adding routes, heartbeat steps and commands |
+| [Using Codex](docs/codex.md) | Configuring the optional Codex provider |
+| [Sellbird inside your agent app](docs/agent-app.md) | Connecting an agent, chat cards and the dashboard side panel |
+| [Inbound leads](docs/inbound-leads.md) · [Texting](docs/texting.md) · [Mentions](docs/mentions.md) · [Social](docs/social.md) · [Events](docs/events.md) | Lead capture, consent-first texts, brand mentions, social workflows and webhooks |
+| [Legal and deliverability](docs/deliverability.md) | Sending rules, compliance and mailbox warmup |
 | [Microsoft 365](docs/microsoft365.md) · [Precleared](docs/precleared.md) | Provider setup guides |
-| [Docker](docs/docker.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](docs/roadmap.md) | Running, fixing and what's next |
+| [Docker](docs/docker.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](docs/roadmap.md) | Deployment, troubleshooting and planned work |
 
-## Contributing
+## 🤝 Contributing
 
-Pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers keeping real contact data out of the repo, test email, signing off your commits, and the one-time [Contributor License Agreement](CLA.md). Found a security problem? Follow [SECURITY.md](SECURITY.md) instead of opening an issue.
+Issues and pull requests are welcome.
 
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each release, and [follow @sellbirdagent on X](https://x.com/sellbirdagent) to hear about new ones first.
+Before contributing:
 
-## License
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Never commit API keys, credentials, private mailbox data or real prospect information.
+3. Add or update tests when changing application behavior.
+4. Sign off commits and complete the Contributor License Agreement if required by the contribution process.
 
-Sellbird is licensed under the [GNU Affero General Public License v3.0](LICENSE). Harvey releases up to 0.3.x were released under MIT, and that code keeps its MIT notice in [NOTICE](NOTICE).
+For security vulnerabilities, follow [SECURITY.md](SECURITY.md) rather than opening a public issue.
 
-TrulyInbox links in this project are affiliate links: the maintainer may earn a commission, at no extra cost to you.
+## 📜 License and acknowledgements
+
+This project is distributed under the **GNU Affero General Public License v3.0**. See [LICENSE](LICENSE) for the full terms.
+
+Sellbird was previously named Harvey; historical compatibility and notices are retained in the codebase. This Mistral-focused edition builds on the existing Sellbird project structure and documentation. Please review [NOTICE](NOTICE) for third-party and historical license notices.
+
+---
+
+<p align="center">
+  <strong>Sellbird Mistral Edition</strong><br>
+  <sub>Find the right companies. Start better conversations. Keep the human in control.</sub>
+</p>
