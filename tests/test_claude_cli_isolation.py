@@ -37,6 +37,7 @@ import pytest
 
 from sellbird import claude_runtime
 from sellbird.brain import Brain
+from sellbird.config import BrainConfig
 from sellbird.state import StateManager
 
 pytestmark = [
@@ -180,7 +181,7 @@ def test_brain_calls_reach_the_api_with_none_of_the_operators_setup(world):
         with tempfile.TemporaryDirectory(dir=world["dir"]) as db_dir:
             state = StateManager(os.path.join(db_dir, "t.db"))
             await state.init_db()
-            brain = Brain(state)
+            brain = Brain(state, BrainConfig(provider="claude"))
             assert await brain.preflight() == ""
             return await brain.think("Say hi", timeout=180, max_retries=0)
 

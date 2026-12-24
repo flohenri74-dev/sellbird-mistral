@@ -1,6 +1,6 @@
-"""Brain provider selection: Claude stays the default, Codex is opt-in, and the
-choice flows through config, main, setup, training, budgets and the dashboard
-without falling back or mislabelling one subscription as the other."""
+"""Brain provider selection: Mistral is the default, Claude and Codex are
+opt-in, and the choice flows through config, main, setup, training, budgets
+and the dashboard without falling back or mislabelling one provider as another."""
 
 import asyncio
 import os
@@ -47,9 +47,9 @@ async def state():
 # ── config ──
 
 
-def test_claude_is_the_default():
-    assert SellbirdConfig(**BASE).brain.provider == "claude"
-    assert BrainConfig().model == ""
+def test_mistral_is_the_default():
+    assert SellbirdConfig(**BASE).brain.provider == "mistral"
+    assert BrainConfig().model == "mistral-large-latest"
 
 
 def test_brain_config_validation():
@@ -65,15 +65,15 @@ def test_load_brain_config(tmp_path):
     path = tmp_path / "sellbird.yaml"
     assert load_brain_config(str(path)) == BrainConfig()  # missing file
     path.write_text(yaml.dump({"persona": "placeholder"}))
-    assert load_brain_config(str(path)).provider == "claude"  # no section
+    assert load_brain_config(str(path)).provider == "mistral"  # no section
     path.write_text(yaml.dump({"brain": {"provider": "codex", "model": "gpt-5.5"}}))
     assert load_brain_config(str(path)) == BrainConfig(provider="codex", model="gpt-5.5")
     path.write_text(yaml.dump({"brain": {"provider": "gemini"}}))
-    with pytest.raises(ConfigError):  # never silently becomes Claude
+    with pytest.raises(ConfigError):  # never silently becomes the default
         load_brain_config(str(path))
 
 
-# ── Claude path unchanged ──
+# ── Claude path (explicit provider) ──
 
 
 class _FakeProcess:
@@ -101,9 +101,9 @@ def _capture_exec(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_default_brain_runs_claude_without_model_flag(state, monkeypatch):
+async def test_claude_brain_runs_without_model_flag(state, monkeypatch):
     captured = _capture_exec(monkeypatch)
-    assert await Brain(state).think("hi") == "ok"
+    assert await Brain(state, BrainConfig(provider="claude")).think("hi") == "ok"
     assert captured["cmd"][0] == "claude"
     assert "--model" not in captured["cmd"]
     assert await state.get_usage_today("claude") == 1
@@ -115,7 +115,7 @@ async def test_default_brain_runs_claude_without_model_flag(state, monkeypatch):
 @pytest.mark.asyncio
 async def test_claude_model_choice_is_passed_per_call(state, monkeypatch):
     captured = _capture_exec(monkeypatch)
-    await Brain(state, BrainConfig(model="claude-opus-4-8")).think("hi")
+    await Brain(state, BrainConfig(provider="claude", model="claude-opus-4-8")).think("hi")
     cmd = captured["cmd"]
     assert cmd[cmd.index("--model") + 1] == "claude-opus-4-8"
     assert cmd[cmd.index("--tools") + 1] == "" and "--strict-mcp-config" in cmd
@@ -127,7 +127,7 @@ async def test_long_claude_prompts_still_go_via_stdin(state, monkeypatch):
     does, so none is visible in argv (``ps``) or re-parsed by a .cmd shim."""
     for prompt in ("x" * 40000, "short"):
         captured = _capture_exec(monkeypatch)
-        await Brain(state).think(prompt)
+        await Brain(state, BrainConfig(provider="claude")).think(prompt)
         assert prompt not in captured["cmd"]
         assert captured["kwargs"]["stdin"] == asyncio.subprocess.PIPE
         assert captured["proc"].stdin_data == prompt.encode("utf-8")
@@ -224,7 +224,7 @@ async def test_claude_preflight_sends_no_prompt(state, monkeypatch):
         raise AssertionError("Claude preflight must not start a model call")
 
     monkeypatch.setattr(brain_mod.asyncio, "create_subprocess_exec", no_process)
-    assert await Brain(state).preflight() == ""
+    assert await Brain(state, BrainConfig(provider="claude")).preflight() == ""
 
 
 @pytest.mark.asyncio
@@ -369,7 +369,7 @@ async def test_existing_usage_rows_become_claude(tmp_path):
     assert await sm.get_usage_today("codex") == 0
     summary = await sm.get_state_summary()
     assert summary["usage_today"] == 7
-    assert summary["usage_today_by_provider"] == {"claude": 7, "codex": 0}
+    assert summary["usage_today_by_provider"] == {"claude": 7, "codex": 0, "mistral": 0}
     with pytest.raises(ValueError):
         await sm.record_usage_event(provider="gemini")
 
@@ -390,8 +390,9 @@ def test_trainer_uses_and_writes_back_the_selection(tmp_path, monkeypatch):
     assert SellbirdConfig(**built).brain == BrainConfig(provider="codex", model="gpt-5.5")
 
     explicit = trainer_mod.Trainer(brain_config=BrainConfig())
-    assert explicit.brain.provider == "claude"
-    assert explicit._build_config({}, {}, {}, "acme.com")["brain"] == {"provider": "claude"}
+    assert explicit.brain.provider == "mistral"
+    assert explicit._build_config({}, {}, {}, "acme.com")["brain"] == {
+        "provider": "mistral", "model": "mistral-large-latest"}
 
 
 def test_cli_train_flags_select_the_provider(monkeypatch):
@@ -440,8 +441,10 @@ def _answering(answers, prompts):
     (["codex", ""], BrainConfig(provider="codex", model="gpt-5.5")),         # accept suggestion
     (["codex", "gpt-6-sol"], BrainConfig(provider="codex", model="gpt-6-sol")),  # explicit kept
     (["codex", "--model", "my-model"], BrainConfig(provider="codex", model="my-model")),
-    (["claude", ""], BrainConfig()),
-    (["claude", "opus"], BrainConfig(model="opus")),
+    (["claude", ""], BrainConfig(provider="claude")),
+    (["claude", "opus"], BrainConfig(provider="claude", model="opus")),
+    (["mistral", ""], BrainConfig(provider="mistral", model="mistral-large-latest")),
+    (["mistral", "mistral-medium-latest"], BrainConfig(provider="mistral", model="mistral-medium-latest")),
 ])
 def test_setup_model_prompt(monkeypatch, answers, expected):
     import sellbird.setup as setup_mod
@@ -455,6 +458,8 @@ def test_setup_model_prompt(monkeypatch, answers, expected):
         # Suggested, never forced: an explicit name is kept as typed (and
         # validated; a flag-like answer is asked again).
         assert all(p == ("Model", SUGGESTED_MODEL) for p in model_prompts)
+    elif expected.provider == "mistral":
+        assert all(p == ("Model", "mistral-large-latest") for p in model_prompts)
     else:
         assert model_prompts == [("Model (leave blank for the default)", "")]
 
@@ -477,7 +482,8 @@ def test_setup_writes_the_selection(tmp_path, monkeypatch):
     # Re-running setup over a trained config updates the selection too.
     wizard.brain_config = BrainConfig()
     wizard._write_config()
-    assert yaml.safe_load(config_file.read_text())["brain"] == {"provider": "claude"}
+    assert yaml.safe_load(config_file.read_text())["brain"] == {
+        "provider": "mistral", "model": "mistral-large-latest"}
 
 
 @pytest.mark.asyncio
@@ -552,13 +558,24 @@ def test_dashboard_codex_quota_is_labelled_codex(client, monkeypatch):
     assert stats["codex_calls_today"] == 0 and stats["claude_calls_today"] == 0
 
 
-def test_dashboard_claude_default_unchanged(client, monkeypatch):
-    monkeypatch.setattr(dash, "_active_brain", lambda: BrainConfig())
+def test_dashboard_claude_quota_when_claude_active(client, monkeypatch):
+    monkeypatch.setattr(dash, "_active_brain", lambda: BrainConfig(provider="claude"))
     monkeypatch.setitem(dash._quota_clients, ("claude", ""),
                         _Quota({"seven_day": {"utilization": 50.0, "resets_at": ""}}))
     data = client.get("/api/usage").json()
     assert data["quota_provider"] == "claude"
     assert data["quota"]["seven_day"]["utilization"] == 50.0
+
+
+def test_dashboard_mistral_has_no_quota_gauge(client, monkeypatch):
+    """The Mistral API is usage-billed, not subscription-metered: no quota
+    gauge is shown for it, unlike Claude/Codex."""
+    monkeypatch.setattr(dash, "_active_brain", lambda: BrainConfig())
+    data = client.get("/api/usage").json()
+    assert data["provider"] == "mistral"
+    assert data["quota_provider"] == "mistral"
+    assert data["quota"] is None
+    assert data["quota_status"] == "unavailable"
 
 
 def test_dashboard_reports_unavailable_codex_quota(client, monkeypatch):
@@ -675,7 +692,8 @@ def test_cli_status_check_reports_readiness(monkeypatch, tmp_path, capsys):
     out = _status_cli(monkeypatch, tmp_path, capsys, check=True,
                       config=BrainConfig(provider="codex", model="gpt-5.5"))
     assert "Codex (gpt-5.5) ready" in out
-    out = _status_cli(monkeypatch, tmp_path, capsys, check=True, config=BrainConfig())
+    out = _status_cli(monkeypatch, tmp_path, capsys, check=True,
+                      config=BrainConfig(provider="claude"))
     assert "Claude CLI isolation flags present (login not checked" in out
 
 
@@ -735,7 +753,7 @@ _STALE_CODEX_PAUSE = (
 def test_dashboard_hides_another_providers_pause(client, monkeypatch):
     asyncio.run(StateManager(str(client.db_path)).set_setting(
         brain_mod.BRAIN_STATUS_KEY, _STALE_CODEX_PAUSE))
-    monkeypatch.setattr(dash, "_active_brain", lambda: BrainConfig())  # now Claude
+    monkeypatch.setattr(dash, "_active_brain", lambda: BrainConfig())  # now Mistral
     stats = client.get("/api/stats").json()
     assert stats["brain_status"] == {}
     assert "paused" not in _render_js("brainCallChips", stats)
