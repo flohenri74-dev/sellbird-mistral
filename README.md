@@ -308,6 +308,17 @@ The home folder can contain configuration, prompts, skills, the SQLite database,
 | [Microsoft 365](docs/microsoft365.md) · [Precleared](docs/precleared.md) | Provider setup guides |
 | [Docker](docs/docker.md) · [Troubleshooting](docs/troubleshooting.md) · [Roadmap](docs/roadmap.md) | Deployment, troubleshooting and planned work |
 
+## 🧰 Recommended tools
+
+Sellbird works without any paid account, but these are the services it recommends for each job:
+
+- **Warm up your mailbox:** [TrulyInbox](https://trulyinbox.com/?via=sellbird)
+- **Check addresses:** [Reoon](https://www.reoon.com/email-verifier/) (free tier), plus [ZeroBounce](https://www.zerobounce.net/members/signup) for catch-all domains
+- **Find more businesses:** [DataForSEO](https://app.dataforseo.com/register)
+- **Find the right person:** [Hunter](https://hunter.io/users/sign_up)
+
+TrulyInbox links in this project are affiliate links: the maintainer may earn a commission, at no extra cost to you.
+
 ## 🤝 Contributing
 
 Issues and pull requests are welcome.
